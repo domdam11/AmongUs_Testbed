@@ -1,0 +1,967 @@
+Prefix(:=<http://www.semanticweb.org/cfasciano/ontologies/2021/1/untitled-ontology-146#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+
+Ontology(<http://www.semanticweb.org/cfasciano/ontologies/2021/1/untitled-ontology-146>
+
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#BackAway>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EnemyUnitAttackTarget>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EqualArmyType>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#HealthiestEnemyUnitAttackTarget>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#LowHealthEnemyUnitAttackTarget>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#MoveEast>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#MoveWeast>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#Movement>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PushForward>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PvsT>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PvsZ>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#SlightUnitsAdvantage>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#SlightUnitsDisadvantage>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsAdvantage>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsDisadvantage>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#TvsP>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#TvsZ>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsParity>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#ZvsP>))
+Declaration(Class(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#ZvsT>))
+Declaration(Class(:AllAllyUnitsAttacked))
+Declaration(Class(:AllEnemyUnitsAttacking))
+Declaration(Class(:AllEqualDistanceEnemy))
+Declaration(Class(:AllyPlayer))
+Declaration(Class(:AllyUnitsAttacked))
+Declaration(Class(:Ally_Armor))
+Declaration(Class(:Ally_Attack_Range))
+Declaration(Class(:Ally_DPS))
+Declaration(Class(:Ally_Hit_Points))
+Declaration(Class(:Ally_Shields))
+Declaration(Class(:ArmyType))
+Declaration(Class(:AttackStrategy))
+Declaration(Class(:Condition))
+Declaration(Class(:DefenseStrategy))
+Declaration(Class(:DifferentEnemyDistance))
+Declaration(Class(:EnemyCloseFormation))
+Declaration(Class(:EnemyFormation))
+Declaration(Class(:EnemyPlayer))
+Declaration(Class(:EnemyScatteredFormation))
+Declaration(Class(:EnemyUnitsAttacking))
+Declaration(Class(:Enemy_Armor))
+Declaration(Class(:Enemy_Attack_Range))
+Declaration(Class(:Enemy_DPS))
+Declaration(Class(:Enemy_Distance))
+Declaration(Class(:Enemy_Hit_Points))
+Declaration(Class(:Enemy_Shields))
+Declaration(Class(:FewEnemyDistance))
+Declaration(Class(:FewLowEnemyDistance))
+Declaration(Class(:HAllEqualDistanceEnemy))
+Declaration(Class(:HAllyArmor))
+Declaration(Class(:HAllyAttackRange))
+Declaration(Class(:HAllyDPS))
+Declaration(Class(:HAllyHitPoints))
+Declaration(Class(:HAllyShields))
+Declaration(Class(:HEnemyArmor))
+Declaration(Class(:HEnemyAttackRange))
+Declaration(Class(:HEnemyDPS))
+Declaration(Class(:HEnemyHitPoints))
+Declaration(Class(:HEnemyShields))
+Declaration(Class(:HealthCondition))
+Declaration(Class(:HealthiestUnitFocusFireAttack))
+Declaration(Class(:HighAllyUnitsAttacked))
+Declaration(Class(:HighEnemyDistance))
+Declaration(Class(:HighEnemyUnitsAttacking))
+Declaration(Class(:KitingStrategy))
+Declaration(Class(:LAllEqualDistanceEnemy))
+Declaration(Class(:LAllyArmor))
+Declaration(Class(:LAllyAttackRange))
+Declaration(Class(:LAllyDPS))
+Declaration(Class(:LAllyHitPoints))
+Declaration(Class(:LAllyShields))
+Declaration(Class(:LEnemyArmor))
+Declaration(Class(:LEnemyAttackRange))
+Declaration(Class(:LEnemyDPS))
+Declaration(Class(:LEnemyHitPoints))
+Declaration(Class(:LEnemyShields))
+Declaration(Class(:LeastHealthyUnitDefenseStrategy))
+Declaration(Class(:LeastHealthyUnitFocusFireAttack))
+Declaration(Class(:LowAllyUnitsAttacked))
+Declaration(Class(:LowEnemyDistance))
+Declaration(Class(:LowEnemyUnitsAttacking))
+Declaration(Class(:MAllEqualDistanceEnemy))
+Declaration(Class(:MAllyArmor))
+Declaration(Class(:MAllyAttackRange))
+Declaration(Class(:MAllyDPS))
+Declaration(Class(:MAllyHitPoints))
+Declaration(Class(:MAllyShields))
+Declaration(Class(:MEnemyArmor))
+Declaration(Class(:MEnemyAttackRange))
+Declaration(Class(:MEnemyDPS))
+Declaration(Class(:MEnemyHitPoints))
+Declaration(Class(:MEnemyShields))
+Declaration(Class(:MHAllyArmor))
+Declaration(Class(:MHAllyAttackRange))
+Declaration(Class(:MHAllyDPS))
+Declaration(Class(:MHAllyHitPoints))
+Declaration(Class(:MHAllyShields))
+Declaration(Class(:MHEnemyArmor))
+Declaration(Class(:MHEnemyAttackRange))
+Declaration(Class(:MHEnemyDPS))
+Declaration(Class(:MHEnemyHitPoints))
+Declaration(Class(:MHEnemyShields))
+Declaration(Class(:MLAllyArmor))
+Declaration(Class(:MLAllyAttackRange))
+Declaration(Class(:MLAllyDPS))
+Declaration(Class(:MLAllyHitPoints))
+Declaration(Class(:MLAllyShields))
+Declaration(Class(:MLEnemyArmor))
+Declaration(Class(:MLEnemyAttackRange))
+Declaration(Class(:MLEnemyDPS))
+Declaration(Class(:MLEnemyHitPoints))
+Declaration(Class(:MLEnemyShields))
+Declaration(Class(:ManyHighEnemyDistance))
+Declaration(Class(:ManyLowEnemyDistance))
+Declaration(Class(:MediumAllyUnitsAttacked))
+Declaration(Class(:MediumEnemyUnitsAttacking))
+Declaration(Class(:NearestUnitAttackStrategy))
+Declaration(Class(:NotAllyUnitsAttacked))
+Declaration(Class(:NotEnemyUnitsAttacking))
+Declaration(Class(:Player))
+Declaration(Class(:SomeAllyUnitsAttacked))
+Declaration(Class(:SomeEnemyUnitsAttacking))
+Declaration(Class(:Strategy))
+Declaration(Class(:TacticalCondition))
+Declaration(Class(:UnitsParityOrAdvantage))
+Declaration(Class(:UnitsParityOrDisadvantage))
+Declaration(Class(:VHAllyArmor))
+Declaration(Class(:VHAllyAttackRange))
+Declaration(Class(:VHAllyDPS))
+Declaration(Class(:VHAllyHitPoints))
+Declaration(Class(:VHAllyShields))
+Declaration(Class(:VHEnemyArmor))
+Declaration(Class(:VHEnemyAttackRange))
+Declaration(Class(:VHEnemyDPS))
+Declaration(Class(:VHEnemyHitPoints))
+Declaration(Class(:VHEnemyShields))
+Declaration(Class(:VLAllyArmor))
+Declaration(Class(:VLAllyAttackRange))
+Declaration(Class(:VLAllyDPS))
+Declaration(Class(:VLAllyHitPoints))
+Declaration(Class(:VLAllyShields))
+Declaration(Class(:VLEnemyArmor))
+Declaration(Class(:VLEnemyAttackRange))
+Declaration(Class(:VLEnemyDPS))
+Declaration(Class(:VLEnemyHitPoints))
+Declaration(Class(:VLEnemyShields))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#attack>))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyAttack>))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked>))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasArmyType>))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasLowHealthAllyUnits>))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasLowHealthEnemyUnits>))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasMovement>))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasShootingRange>))
+Declaration(ObjectProperty(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity>))
+Declaration(ObjectProperty(:hasAllyArmor))
+Declaration(ObjectProperty(:hasAllyAttackRange))
+Declaration(ObjectProperty(:hasAllyDPS))
+Declaration(ObjectProperty(:hasAllyHitPoints))
+Declaration(ObjectProperty(:hasAllyShields))
+Declaration(ObjectProperty(:hasEnemyArmor))
+Declaration(ObjectProperty(:hasEnemyAttackRange))
+Declaration(ObjectProperty(:hasEnemyDPS))
+Declaration(ObjectProperty(:hasEnemyDistance))
+Declaration(ObjectProperty(:hasEnemyFormation))
+Declaration(ObjectProperty(:hasEnemyHitPoints))
+Declaration(ObjectProperty(:hasEnemyShields))
+Declaration(ObjectProperty(:hasEnemyUnitsAttacking))
+Declaration(ObjectProperty(:hasFormation))
+Declaration(ObjectProperty(:hasValue))
+Declaration(NamedIndividual(:AllyHealthCondition))
+Declaration(NamedIndividual(:AllyShootingRange))
+Declaration(NamedIndividual(:AllyTacticalCondition))
+Declaration(NamedIndividual(:AllyUnitsUnderAttack))
+Declaration(NamedIndividual(:Attack))
+Declaration(NamedIndividual(:Bonus))
+Declaration(NamedIndividual(:Defense))
+Declaration(NamedIndividual(:EnemyHealthCondition))
+Declaration(NamedIndividual(:EnemyPosition))
+Declaration(NamedIndividual(:EnemyTacticalCondition))
+Declaration(NamedIndividual(:GiveUP))
+Declaration(NamedIndividual(:HealthAllyUnits))
+Declaration(NamedIndividual(:HealthCondition))
+Declaration(NamedIndividual(:HealthEnemyUnits))
+Declaration(NamedIndividual(:HealthiestUnitAttack))
+Declaration(NamedIndividual(:Keep))
+Declaration(NamedIndividual(:Kiting))
+Declaration(NamedIndividual(:LeastHealthyUnitAttack))
+Declaration(NamedIndividual(:LeastHealthyUnitDefense))
+Declaration(NamedIndividual(:NearestUnitAttack))
+Declaration(NamedIndividual(:New))
+Declaration(NamedIndividual(:TacticalCondition))
+Declaration(NamedIndividual(:UnitsNumerosity))
+
+############################
+#   Object Properties
+############################
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#attack> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#attack>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#attack> owl:topObjectProperty)
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyAttack> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyAttack>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyAttack> owl:topObjectProperty)
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> owl:topObjectProperty)
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasArmyType> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasArmyType>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasArmyType> owl:topObjectProperty)
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasLowHealthAllyUnits> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasLowHealthAllyUnits>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasLowHealthAllyUnits> owl:topObjectProperty)
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasLowHealthEnemyUnits> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasLowHealthEnemyUnits>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasLowHealthEnemyUnits> owl:topObjectProperty)
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasMovement> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasMovement>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasMovement> owl:topObjectProperty)
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasShootingRange> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasShootingRange>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasShootingRange> owl:topObjectProperty)
+
+# Object Property: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity>)
+
+SubObjectPropertyOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> owl:topObjectProperty)
+
+
+
+############################
+#   Classes
+############################
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#BackAway> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#BackAway>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#BackAway> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#Movement>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType> :ArmyType)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EnemyUnitAttackTarget> (Enemy Unit Attack Target)
+
+AnnotationAssertion(rdfs:comment <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EnemyUnitAttackTarget> "Target of Enemy Unit Attack")
+AnnotationAssertion(rdfs:label <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EnemyUnitAttackTarget> "Enemy Unit Attack Target")
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EqualArmyType> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EqualArmyType>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EqualArmyType> :ArmyType)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#HealthiestEnemyUnitAttackTarget> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#HealthiestEnemyUnitAttackTarget>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#HealthiestEnemyUnitAttackTarget> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EnemyUnitAttackTarget>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#LowHealthEnemyUnitAttackTarget> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#LowHealthEnemyUnitAttackTarget>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#LowHealthEnemyUnitAttackTarget> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#EnemyUnitAttackTarget>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#MoveEast> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#MoveEast>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#MoveEast> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#Movement>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#MoveWeast> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#MoveWeast>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#MoveWeast> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#Movement>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#Movement> (Movement)
+
+AnnotationAssertion(rdfs:comment <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#Movement> "Movement of ally units")
+AnnotationAssertion(rdfs:label <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#Movement> "Movement")
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PushForward> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PushForward>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PushForward> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#Movement>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PvsT> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PvsT>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PvsT> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PvsZ> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PvsZ>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#PvsZ> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#SlightUnitsAdvantage> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#SlightUnitsAdvantage>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#SlightUnitsAdvantage> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#SlightUnitsDisadvantage> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#SlightUnitsDisadvantage>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#SlightUnitsDisadvantage> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsAdvantage> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsAdvantage>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsAdvantage> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsDisadvantage> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsDisadvantage>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsDisadvantage> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#TvsP> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#TvsP>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#TvsP> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#TvsZ> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#TvsZ>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#TvsZ> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue>)
+DisjointClasses(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage> :UnitsParityOrDisadvantage)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue>)
+DisjointClasses(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage> :UnitsParityOrAdvantage)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue> (Units Numerosity Value)
+
+AnnotationAssertion(rdfs:comment <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue> "Difference between the number of ally units and the number of enemy units")
+AnnotationAssertion(rdfs:label <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue> "Units Numerosity Value")
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsParity> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsParity>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsParity> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#ZvsP> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#ZvsP>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#ZvsP> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType>)
+
+# Class: <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#ZvsT> (<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#ZvsT>)
+
+SubClassOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#ZvsT> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#DifferentArmyType>)
+
+# Class: :AllAllyUnitsAttacked (:AllAllyUnitsAttacked)
+
+SubClassOf(:AllAllyUnitsAttacked :HighAllyUnitsAttacked)
+
+# Class: :AllEnemyUnitsAttacking (:AllEnemyUnitsAttacking)
+
+SubClassOf(:AllEnemyUnitsAttacking :HighEnemyUnitsAttacking)
+
+# Class: :AllEqualDistanceEnemy (:AllEqualDistanceEnemy)
+
+SubClassOf(:AllEqualDistanceEnemy :Enemy_Distance)
+DisjointClasses(:AllEqualDistanceEnemy :DifferentEnemyDistance)
+
+# Class: :AllyPlayer (:AllyPlayer)
+
+SubClassOf(:AllyPlayer :Player)
+
+# Class: :AllyUnitsAttacked (Ally Units Attacked)
+
+AnnotationAssertion(rdfs:comment :AllyUnitsAttacked "Number of Ally Units Attacked")
+AnnotationAssertion(rdfs:label :AllyUnitsAttacked "Ally Units Attacked")
+
+# Class: :Ally_Armor (Ally Armor)
+
+AnnotationAssertion(rdfs:label :Ally_Armor "Ally Armor")
+
+# Class: :Ally_Attack_Range (Ally Attack Range)
+
+AnnotationAssertion(rdfs:label :Ally_Attack_Range "Ally Attack Range")
+
+# Class: :Ally_DPS (Ally Damage Per Second)
+
+AnnotationAssertion(rdfs:label :Ally_DPS "Ally Damage Per Second")
+
+# Class: :Ally_Hit_Points (Ally Hit Points)
+
+AnnotationAssertion(rdfs:label :Ally_Hit_Points "Ally Hit Points")
+
+# Class: :Ally_Shields (Ally Shields)
+
+AnnotationAssertion(rdfs:label :Ally_Shields "Ally Shields")
+
+# Class: :ArmyType (Army Type)
+
+AnnotationAssertion(rdfs:comment :ArmyType "Army type of two players")
+AnnotationAssertion(rdfs:label :ArmyType "Army Type")
+
+# Class: :AttackStrategy (:AttackStrategy)
+
+SubClassOf(:AttackStrategy :Strategy)
+DisjointClasses(:AttackStrategy :DefenseStrategy)
+
+# Class: :Condition (Condition)
+
+AnnotationAssertion(rdfs:label :Condition "Condition")
+
+# Class: :DefenseStrategy (:DefenseStrategy)
+
+SubClassOf(:DefenseStrategy :Strategy)
+
+# Class: :DifferentEnemyDistance (:DifferentEnemyDistance)
+
+SubClassOf(:DifferentEnemyDistance :Enemy_Distance)
+
+# Class: :EnemyCloseFormation (:EnemyCloseFormation)
+
+SubClassOf(:EnemyCloseFormation :EnemyFormation)
+DisjointClasses(:EnemyCloseFormation :EnemyScatteredFormation)
+
+# Class: :EnemyFormation (Enemy Formation)
+
+AnnotationAssertion(rdfs:label :EnemyFormation "Enemy Formation")
+
+# Class: :EnemyPlayer (:EnemyPlayer)
+
+SubClassOf(:EnemyPlayer :Player)
+
+# Class: :EnemyScatteredFormation (:EnemyScatteredFormation)
+
+SubClassOf(:EnemyScatteredFormation :EnemyFormation)
+
+# Class: :EnemyUnitsAttacking (:EnemyUnitsAttacking)
+
+AnnotationAssertion(rdfs:comment :EnemyUnitsAttacking "Enemy Units Attacking")
+
+# Class: :Enemy_Armor (Enemy Armor)
+
+AnnotationAssertion(rdfs:label :Enemy_Armor "Enemy Armor")
+
+# Class: :Enemy_Attack_Range (Enemy Attack Range)
+
+AnnotationAssertion(rdfs:label :Enemy_Attack_Range "Enemy Attack Range")
+
+# Class: :Enemy_DPS (Enemy Damage Per Second)
+
+AnnotationAssertion(rdfs:label :Enemy_DPS "Enemy Damage Per Second")
+
+# Class: :Enemy_Distance (Enemy Distance)
+
+AnnotationAssertion(rdfs:label :Enemy_Distance "Enemy Distance")
+
+# Class: :Enemy_Hit_Points (Enemy Hit Points)
+
+AnnotationAssertion(rdfs:label :Enemy_Hit_Points "Enemy Hit Points")
+
+# Class: :Enemy_Shields (Enemy Shields)
+
+AnnotationAssertion(rdfs:label :Enemy_Shields "Enemy Shields")
+
+# Class: :FewEnemyDistance (:FewEnemyDistance)
+
+SubClassOf(:FewEnemyDistance :HighEnemyDistance)
+
+# Class: :FewLowEnemyDistance (:FewLowEnemyDistance)
+
+SubClassOf(:FewLowEnemyDistance :LowEnemyDistance)
+
+# Class: :HAllEqualDistanceEnemy (:HAllEqualDistanceEnemy)
+
+SubClassOf(:HAllEqualDistanceEnemy :AllEqualDistanceEnemy)
+
+# Class: :HAllyArmor (:HAllyArmor)
+
+SubClassOf(:HAllyArmor :Ally_Armor)
+
+# Class: :HAllyAttackRange (:HAllyAttackRange)
+
+SubClassOf(:HAllyAttackRange :Ally_Attack_Range)
+
+# Class: :HAllyDPS (:HAllyDPS)
+
+SubClassOf(:HAllyDPS :Ally_DPS)
+
+# Class: :HAllyHitPoints (:HAllyHitPoints)
+
+SubClassOf(:HAllyHitPoints :Ally_Hit_Points)
+
+# Class: :HAllyShields (:HAllyShields)
+
+SubClassOf(:HAllyShields :Ally_Shields)
+
+# Class: :HEnemyArmor (:HEnemyArmor)
+
+SubClassOf(:HEnemyArmor :Enemy_Armor)
+
+# Class: :HEnemyAttackRange (:HEnemyAttackRange)
+
+SubClassOf(:HEnemyAttackRange :Enemy_Attack_Range)
+
+# Class: :HEnemyDPS (:HEnemyDPS)
+
+SubClassOf(:HEnemyDPS :Enemy_DPS)
+
+# Class: :HEnemyHitPoints (:HEnemyHitPoints)
+
+SubClassOf(:HEnemyHitPoints :Enemy_Hit_Points)
+
+# Class: :HEnemyShields (:HEnemyShields)
+
+SubClassOf(:HEnemyShields :Enemy_Shields)
+
+# Class: :HealthCondition (:HealthCondition)
+
+SubClassOf(:HealthCondition :Condition)
+
+# Class: :HealthiestUnitFocusFireAttack (:HealthiestUnitFocusFireAttack)
+
+SubClassOf(:HealthiestUnitFocusFireAttack :AttackStrategy)
+
+# Class: :HighAllyUnitsAttacked (:HighAllyUnitsAttacked)
+
+SubClassOf(:HighAllyUnitsAttacked :AllyUnitsAttacked)
+
+# Class: :HighEnemyDistance (:HighEnemyDistance)
+
+SubClassOf(:HighEnemyDistance :DifferentEnemyDistance)
+DisjointClasses(:HighEnemyDistance :LowEnemyDistance)
+
+# Class: :HighEnemyUnitsAttacking (:HighEnemyUnitsAttacking)
+
+SubClassOf(:HighEnemyUnitsAttacking :EnemyUnitsAttacking)
+
+# Class: :KitingStrategy (:KitingStrategy)
+
+SubClassOf(:KitingStrategy :DefenseStrategy)
+DisjointClasses(:KitingStrategy :LeastHealthyUnitDefenseStrategy)
+
+# Class: :LAllEqualDistanceEnemy (:LAllEqualDistanceEnemy)
+
+SubClassOf(:LAllEqualDistanceEnemy :AllEqualDistanceEnemy)
+
+# Class: :LAllyArmor (:LAllyArmor)
+
+SubClassOf(:LAllyArmor :Ally_Armor)
+
+# Class: :LAllyAttackRange (:LAllyAttackRange)
+
+SubClassOf(:LAllyAttackRange :Ally_Attack_Range)
+
+# Class: :LAllyDPS (:LAllyDPS)
+
+SubClassOf(:LAllyDPS :Ally_DPS)
+
+# Class: :LAllyHitPoints (:LAllyHitPoints)
+
+SubClassOf(:LAllyHitPoints :Ally_Hit_Points)
+
+# Class: :LAllyShields (:LAllyShields)
+
+SubClassOf(:LAllyShields :Ally_Shields)
+
+# Class: :LEnemyArmor (:LEnemyArmor)
+
+SubClassOf(:LEnemyArmor :Enemy_Armor)
+
+# Class: :LEnemyAttackRange (:LEnemyAttackRange)
+
+SubClassOf(:LEnemyAttackRange :Enemy_Attack_Range)
+
+# Class: :LEnemyDPS (:LEnemyDPS)
+
+SubClassOf(:LEnemyDPS :Enemy_DPS)
+
+# Class: :LEnemyHitPoints (:LEnemyHitPoints)
+
+SubClassOf(:LEnemyHitPoints :Enemy_Hit_Points)
+
+# Class: :LEnemyShields (:LEnemyShields)
+
+SubClassOf(:LEnemyShields :Enemy_Shields)
+
+# Class: :LeastHealthyUnitDefenseStrategy (:LeastHealthyUnitDefenseStrategy)
+
+SubClassOf(:LeastHealthyUnitDefenseStrategy :DefenseStrategy)
+
+# Class: :LeastHealthyUnitFocusFireAttack (:LeastHealthyUnitFocusFireAttack)
+
+SubClassOf(:LeastHealthyUnitFocusFireAttack :AttackStrategy)
+
+# Class: :LowAllyUnitsAttacked (:LowAllyUnitsAttacked)
+
+SubClassOf(:LowAllyUnitsAttacked :AllyUnitsAttacked)
+
+# Class: :LowEnemyDistance (:LowEnemyDistance)
+
+SubClassOf(:LowEnemyDistance :DifferentEnemyDistance)
+
+# Class: :LowEnemyUnitsAttacking (:LowEnemyUnitsAttacking)
+
+SubClassOf(:LowEnemyUnitsAttacking :EnemyUnitsAttacking)
+
+# Class: :MAllEqualDistanceEnemy (:MAllEqualDistanceEnemy)
+
+SubClassOf(:MAllEqualDistanceEnemy :AllEqualDistanceEnemy)
+
+# Class: :MAllyArmor (:MAllyArmor)
+
+SubClassOf(:MAllyArmor :Ally_Armor)
+
+# Class: :MAllyAttackRange (:MAllyAttackRange)
+
+SubClassOf(:MAllyAttackRange :Ally_Attack_Range)
+
+# Class: :MAllyDPS (:MAllyDPS)
+
+SubClassOf(:MAllyDPS :Ally_DPS)
+
+# Class: :MAllyHitPoints (:MAllyHitPoints)
+
+SubClassOf(:MAllyHitPoints :Ally_Hit_Points)
+
+# Class: :MAllyShields (:MAllyShields)
+
+SubClassOf(:MAllyShields :Ally_Shields)
+
+# Class: :MEnemyArmor (:MEnemyArmor)
+
+SubClassOf(:MEnemyArmor :Enemy_Armor)
+
+# Class: :MEnemyAttackRange (:MEnemyAttackRange)
+
+SubClassOf(:MEnemyAttackRange :Enemy_Attack_Range)
+
+# Class: :MEnemyDPS (:MEnemyDPS)
+
+SubClassOf(:MEnemyDPS :Enemy_DPS)
+
+# Class: :MEnemyHitPoints (:MEnemyHitPoints)
+
+SubClassOf(:MEnemyHitPoints :Enemy_Hit_Points)
+
+# Class: :MEnemyShields (:MEnemyShields)
+
+SubClassOf(:MEnemyShields :Enemy_Shields)
+
+# Class: :MHAllyArmor (:MHAllyArmor)
+
+SubClassOf(:MHAllyArmor :MAllyArmor)
+DisjointClasses(:MHAllyArmor :MLAllyArmor)
+
+# Class: :MHAllyAttackRange (:MHAllyAttackRange)
+
+SubClassOf(:MHAllyAttackRange :MAllyAttackRange)
+DisjointClasses(:MHAllyAttackRange :MLAllyAttackRange)
+
+# Class: :MHAllyDPS (:MHAllyDPS)
+
+SubClassOf(:MHAllyDPS :MAllyDPS)
+DisjointClasses(:MHAllyDPS :MLAllyDPS)
+
+# Class: :MHAllyHitPoints (:MHAllyHitPoints)
+
+SubClassOf(:MHAllyHitPoints :MAllyHitPoints)
+DisjointClasses(:MHAllyHitPoints :MLAllyHitPoints)
+
+# Class: :MHAllyShields (:MHAllyShields)
+
+SubClassOf(:MHAllyShields :MAllyShields)
+DisjointClasses(:MHAllyShields :MLAllyShields)
+
+# Class: :MHEnemyArmor (:MHEnemyArmor)
+
+SubClassOf(:MHEnemyArmor :MEnemyArmor)
+DisjointClasses(:MHEnemyArmor :MLEnemyArmor)
+
+# Class: :MHEnemyAttackRange (:MHEnemyAttackRange)
+
+SubClassOf(:MHEnemyAttackRange :MEnemyAttackRange)
+DisjointClasses(:MHEnemyAttackRange :MLEnemyAttackRange)
+
+# Class: :MHEnemyDPS (:MHEnemyDPS)
+
+SubClassOf(:MHEnemyDPS :MEnemyDPS)
+DisjointClasses(:MHEnemyDPS :MLEnemyDPS)
+
+# Class: :MHEnemyHitPoints (:MHEnemyHitPoints)
+
+SubClassOf(:MHEnemyHitPoints :MEnemyHitPoints)
+DisjointClasses(:MHEnemyHitPoints :MLEnemyHitPoints)
+
+# Class: :MHEnemyShields (:MHEnemyShields)
+
+SubClassOf(:MHEnemyShields :MEnemyShields)
+DisjointClasses(:MHEnemyShields :MLEnemyShields)
+
+# Class: :MLAllyArmor (:MLAllyArmor)
+
+SubClassOf(:MLAllyArmor :MAllyArmor)
+
+# Class: :MLAllyAttackRange (:MLAllyAttackRange)
+
+SubClassOf(:MLAllyAttackRange :MAllyAttackRange)
+
+# Class: :MLAllyDPS (:MLAllyDPS)
+
+SubClassOf(:MLAllyDPS :MAllyDPS)
+
+# Class: :MLAllyHitPoints (:MLAllyHitPoints)
+
+SubClassOf(:MLAllyHitPoints :MAllyHitPoints)
+
+# Class: :MLAllyShields (:MLAllyShields)
+
+SubClassOf(:MLAllyShields :MAllyShields)
+
+# Class: :MLEnemyArmor (:MLEnemyArmor)
+
+SubClassOf(:MLEnemyArmor :MEnemyArmor)
+
+# Class: :MLEnemyAttackRange (:MLEnemyAttackRange)
+
+SubClassOf(:MLEnemyAttackRange :MEnemyAttackRange)
+
+# Class: :MLEnemyDPS (:MLEnemyDPS)
+
+SubClassOf(:MLEnemyDPS :MEnemyDPS)
+
+# Class: :MLEnemyHitPoints (:MLEnemyHitPoints)
+
+SubClassOf(:MLEnemyHitPoints :MEnemyHitPoints)
+
+# Class: :MLEnemyShields (:MLEnemyShields)
+
+SubClassOf(:MLEnemyShields :MEnemyShields)
+
+# Class: :ManyHighEnemyDistance (:ManyHighEnemyDistance)
+
+SubClassOf(:ManyHighEnemyDistance :HighEnemyDistance)
+
+# Class: :ManyLowEnemyDistance (:ManyLowEnemyDistance)
+
+SubClassOf(:ManyLowEnemyDistance :LowEnemyDistance)
+
+# Class: :MediumAllyUnitsAttacked (:MediumAllyUnitsAttacked)
+
+SubClassOf(:MediumAllyUnitsAttacked :AllyUnitsAttacked)
+
+# Class: :MediumEnemyUnitsAttacking (:MediumEnemyUnitsAttacking)
+
+SubClassOf(:MediumEnemyUnitsAttacking :EnemyUnitsAttacking)
+
+# Class: :NearestUnitAttackStrategy (:NearestUnitAttackStrategy)
+
+SubClassOf(:NearestUnitAttackStrategy :AttackStrategy)
+
+# Class: :NotAllyUnitsAttacked (:NotAllyUnitsAttacked)
+
+SubClassOf(:NotAllyUnitsAttacked :LowAllyUnitsAttacked)
+
+# Class: :NotEnemyUnitsAttacking (:NotEnemyUnitsAttacking)
+
+SubClassOf(:NotEnemyUnitsAttacking :LowEnemyUnitsAttacking)
+
+# Class: :Player (Player)
+
+AnnotationAssertion(rdfs:label :Player "Player")
+
+# Class: :SomeAllyUnitsAttacked (:SomeAllyUnitsAttacked)
+
+SubClassOf(:SomeAllyUnitsAttacked :HighAllyUnitsAttacked)
+
+# Class: :SomeEnemyUnitsAttacking (:SomeEnemyUnitsAttacking)
+
+SubClassOf(:SomeEnemyUnitsAttacking :HighEnemyUnitsAttacking)
+
+# Class: :Strategy (Strategy)
+
+AnnotationAssertion(rdfs:comment :Strategy "Strategy of ally player")
+AnnotationAssertion(rdfs:label :Strategy "Strategy")
+
+# Class: :TacticalCondition (:TacticalCondition)
+
+SubClassOf(:TacticalCondition :Condition)
+
+# Class: :UnitsParityOrAdvantage (:UnitsParityOrAdvantage)
+
+SubClassOf(:UnitsParityOrAdvantage <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue>)
+DisjointClasses(:UnitsParityOrAdvantage :UnitsParityOrDisadvantage)
+
+# Class: :UnitsParityOrDisadvantage (:UnitsParityOrDisadvantage)
+
+SubClassOf(:UnitsParityOrDisadvantage <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsNumerosityValue>)
+
+# Class: :VHAllyArmor (:VHAllyArmor)
+
+SubClassOf(:VHAllyArmor :HAllyArmor)
+
+# Class: :VHAllyAttackRange (:VHAllyAttackRange)
+
+SubClassOf(:VHAllyAttackRange :HAllyAttackRange)
+
+# Class: :VHAllyDPS (:VHAllyDPS)
+
+SubClassOf(:VHAllyDPS :HAllyDPS)
+
+# Class: :VHAllyHitPoints (:VHAllyHitPoints)
+
+SubClassOf(:VHAllyHitPoints :HAllyHitPoints)
+
+# Class: :VHAllyShields (:VHAllyShields)
+
+SubClassOf(:VHAllyShields :HAllyShields)
+
+# Class: :VHEnemyArmor (:VHEnemyArmor)
+
+SubClassOf(:VHEnemyArmor :HEnemyArmor)
+
+# Class: :VHEnemyAttackRange (:VHEnemyAttackRange)
+
+SubClassOf(:VHEnemyAttackRange :HEnemyAttackRange)
+
+# Class: :VHEnemyDPS (:VHEnemyDPS)
+
+SubClassOf(:VHEnemyDPS :HEnemyDPS)
+
+# Class: :VHEnemyHitPoints (:VHEnemyHitPoints)
+
+SubClassOf(:VHEnemyHitPoints :HEnemyHitPoints)
+
+# Class: :VHEnemyShields (:VHEnemyShields)
+
+SubClassOf(:VHEnemyShields :HEnemyShields)
+
+# Class: :VLAllyArmor (:VLAllyArmor)
+
+SubClassOf(:VLAllyArmor :LAllyArmor)
+
+# Class: :VLAllyAttackRange (:VLAllyAttackRange)
+
+SubClassOf(:VLAllyAttackRange :LAllyAttackRange)
+
+# Class: :VLAllyDPS (:VLAllyDPS)
+
+SubClassOf(:VLAllyDPS :LAllyDPS)
+
+# Class: :VLAllyHitPoints (:VLAllyHitPoints)
+
+SubClassOf(:VLAllyHitPoints :LAllyHitPoints)
+
+# Class: :VLAllyShields (:VLAllyShields)
+
+SubClassOf(:VLAllyShields :LAllyShields)
+
+# Class: :VLEnemyArmor (:VLEnemyArmor)
+
+SubClassOf(:VLEnemyArmor :LEnemyArmor)
+
+# Class: :VLEnemyAttackRange (:VLEnemyAttackRange)
+
+SubClassOf(:VLEnemyAttackRange :LEnemyAttackRange)
+
+# Class: :VLEnemyDPS (:VLEnemyDPS)
+
+SubClassOf(:VLEnemyDPS :LEnemyDPS)
+
+# Class: :VLEnemyHitPoints (:VLEnemyHitPoints)
+
+SubClassOf(:VLEnemyHitPoints :LEnemyHitPoints)
+
+# Class: :VLEnemyShields (:VLEnemyShields)
+
+SubClassOf(:VLEnemyShields :LEnemyShields)
+
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :AllyHealthCondition (:AllyHealthCondition)
+
+ClassAssertion(ObjectIntersectionOf(:AllyPlayer ObjectSomeValuesFrom(:hasAllyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasAllyShields owl:Thing) ObjectAllValuesFrom(:hasAllyHitPoints :HAllyHitPoints) ObjectAllValuesFrom(:hasAllyShields :VHAllyShields)) :AllyHealthCondition)
+
+# Individual: :AllyTacticalCondition (:AllyTacticalCondition)
+
+ClassAssertion(ObjectIntersectionOf(:AllyPlayer ObjectSomeValuesFrom(:hasAllyArmor owl:Thing) ObjectSomeValuesFrom(:hasAllyAttackRange owl:Thing) ObjectSomeValuesFrom(:hasAllyDPS owl:Thing) ObjectAllValuesFrom(:hasAllyArmor :MAllyArmor) ObjectAllValuesFrom(:hasAllyAttackRange :VHAllyAttackRange) ObjectAllValuesFrom(:hasAllyDPS :HAllyDPS)) :AllyTacticalCondition)
+
+# Individual: :AllyUnitsUnderAttack (:AllyUnitsUnderAttack)
+
+ClassAssertion(ObjectIntersectionOf(:AllyPlayer ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> owl:Thing) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> :AllAllyUnitsAttacked)) :AllyUnitsUnderAttack)
+
+# Individual: :Attack (:Attack)
+
+ClassAssertion(ObjectIntersectionOf(:AttackStrategy ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> owl:Thing) ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> owl:Thing) ObjectSomeValuesFrom(:hasAllyArmor owl:Thing) ObjectSomeValuesFrom(:hasAllyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasEnemyArmor owl:Thing) ObjectSomeValuesFrom(:hasEnemyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasEnemyShields owl:Thing) ObjectSomeValuesFrom(:hasEnemyUnitsAttacking owl:Thing) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> :LowAllyUnitsAttacked) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> :UnitsParityOrAdvantage) ObjectAllValuesFrom(:hasAllyArmor :MHAllyArmor) ObjectAllValuesFrom(:hasAllyHitPoints :HAllyHitPoints) ObjectAllValuesFrom(:hasEnemyArmor :LEnemyArmor) ObjectAllValuesFrom(:hasEnemyHitPoints :MLEnemyHitPoints) ObjectAllValuesFrom(:hasEnemyShields :LEnemyShields) ObjectAllValuesFrom(:hasEnemyUnitsAttacking :LowEnemyUnitsAttacking)) :Attack)
+
+# Individual: :Bonus (:Bonus)
+
+ClassAssertion(ObjectIntersectionOf(:AllyPlayer :Player ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> ObjectIntersectionOf(:AllAllyUnitsAttacked :HighAllyUnitsAttacked ObjectComplementOf(:LowAllyUnitsAttacked))) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> ObjectIntersectionOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage> ObjectComplementOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage>) ObjectComplementOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsParity>) ObjectComplementOf(:UnitsParityOrAdvantage))) ObjectAllValuesFrom(:hasEnemyUnitsAttacking ObjectIntersectionOf(:AllEnemyUnitsAttacking :HighEnemyUnitsAttacking ObjectComplementOf(:LowEnemyUnitsAttacking)))) :Bonus)
+
+# Individual: :Defense (:Defense)
+
+ClassAssertion(ObjectIntersectionOf(:DefenseStrategy ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> owl:Thing) ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> owl:Thing) ObjectSomeValuesFrom(:hasAllyArmor owl:Thing) ObjectSomeValuesFrom(:hasAllyAttackRange owl:Thing) ObjectSomeValuesFrom(:hasAllyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasAllyShields owl:Thing) ObjectSomeValuesFrom(:hasEnemyArmor owl:Thing) ObjectSomeValuesFrom(:hasEnemyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasEnemyUnitsAttacking owl:Thing) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> :HighAllyUnitsAttacked) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> :UnitsParityOrDisadvantage) ObjectAllValuesFrom(:hasAllyArmor :LAllyArmor) ObjectAllValuesFrom(:hasAllyHitPoints :LAllyHitPoints) ObjectAllValuesFrom(:hasAllyShields :HAllyShields) ObjectAllValuesFrom(:hasEnemyArmor :MHEnemyArmor) ObjectAllValuesFrom(:hasEnemyHitPoints :HEnemyHitPoints) ObjectAllValuesFrom(:hasEnemyUnitsAttacking :HighEnemyUnitsAttacking)) :Defense)
+
+# Individual: :EnemyHealthCondition (:EnemyHealthCondition)
+
+ClassAssertion(ObjectIntersectionOf(:EnemyPlayer ObjectSomeValuesFrom(:hasEnemyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasEnemyShields owl:Thing) ObjectAllValuesFrom(:hasEnemyHitPoints :MEnemyHitPoints) ObjectAllValuesFrom(:hasEnemyShields :VLEnemyShields)) :EnemyHealthCondition)
+
+# Individual: :EnemyPosition (:EnemyPosition)
+
+ClassAssertion(ObjectIntersectionOf(:EnemyPlayer ObjectSomeValuesFrom(:hasEnemyDistance owl:Thing) ObjectSomeValuesFrom(:hasEnemyFormation owl:Thing) ObjectAllValuesFrom(:hasEnemyDistance :AllEqualDistanceEnemy) ObjectAllValuesFrom(:hasEnemyFormation :EnemyScatteredFormation)) :EnemyPosition)
+
+# Individual: :EnemyTacticalCondition (:EnemyTacticalCondition)
+
+ClassAssertion(ObjectIntersectionOf(:EnemyPlayer ObjectSomeValuesFrom(:hasEnemyArmor owl:Thing) ObjectSomeValuesFrom(:hasEnemyAttackRange owl:Thing) ObjectSomeValuesFrom(:hasEnemyDPS owl:Thing) ObjectAllValuesFrom(:hasEnemyArmor :MEnemyArmor) ObjectAllValuesFrom(:hasEnemyAttackRange :VLEnemyAttackRange) ObjectAllValuesFrom(:hasEnemyDPS :LEnemyDPS)) :EnemyTacticalCondition)
+
+# Individual: :GiveUP (:GiveUP)
+
+ClassAssertion(ObjectIntersectionOf(ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> ObjectIntersectionOf(:LowAllyUnitsAttacked ObjectComplementOf(:HighAllyUnitsAttacked))) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> ObjectIntersectionOf(:UnitsParityOrAdvantage ObjectComplementOf(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage>))) ObjectAllValuesFrom(:hasEnemyUnitsAttacking ObjectIntersectionOf(:LowEnemyUnitsAttacking ObjectComplementOf(:HighEnemyUnitsAttacking)))) :GiveUP)
+
+# Individual: :HealthCondition (:HealthCondition)
+
+ClassAssertion(ObjectIntersectionOf(:HealthCondition ObjectSomeValuesFrom(:hasAllyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasAllyShields owl:Thing) ObjectSomeValuesFrom(:hasEnemyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasEnemyShields owl:Thing) ObjectAllValuesFrom(:hasAllyHitPoints :HAllyHitPoints) ObjectAllValuesFrom(:hasAllyShields :MAllyShields) ObjectAllValuesFrom(:hasEnemyHitPoints :MEnemyHitPoints) ObjectAllValuesFrom(:hasEnemyShields :VLEnemyShields)) :HealthCondition)
+
+# Individual: :HealthiestUnitAttack (:HealthiestUnitAttack)
+
+ClassAssertion(ObjectIntersectionOf(:HealthiestUnitFocusFireAttack ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> owl:Thing) ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> owl:Thing) ObjectSomeValuesFrom(:hasAllyHitPoints owl:Thing) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> :LowAllyUnitsAttacked) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#StrongUnitsAdvantage>) ObjectAllValuesFrom(:hasAllyHitPoints :VHAllyHitPoints)) :HealthiestUnitAttack)
+
+# Individual: :LeastHealthyUnitAttack (:LeastHealthyUnitAttack)
+
+ClassAssertion(ObjectIntersectionOf(:LeastHealthyUnitFocusFireAttack ObjectSomeValuesFrom(:hasAllyArmor owl:Thing) ObjectSomeValuesFrom(:hasAllyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasEnemyShields owl:Thing) ObjectAllValuesFrom(:hasAllyArmor :MHAllyArmor) ObjectAllValuesFrom(:hasAllyHitPoints :VHAllyHitPoints) ObjectAllValuesFrom(:hasEnemyShields :LEnemyShields)) :LeastHealthyUnitAttack)
+
+# Individual: :NearestUnitAttack (:NearestUnitAttack)
+
+ClassAssertion(ObjectIntersectionOf(:NearestUnitAttackStrategy ObjectSomeValuesFrom(:hasAllyHitPoints owl:Thing) ObjectSomeValuesFrom(:hasEnemyDistance owl:Thing) ObjectSomeValuesFrom(:hasEnemyFormation owl:Thing) ObjectAllValuesFrom(:hasAllyHitPoints :HAllyHitPoints) ObjectAllValuesFrom(:hasEnemyDistance :ManyLowEnemyDistance) ObjectAllValuesFrom(:hasEnemyFormation :EnemyCloseFormation)) :NearestUnitAttack)
+
+# Individual: :New (:New)
+
+ClassAssertion(owl:Thing :New)
+
+# Individual: :TacticalCondition (:TacticalCondition)
+
+ClassAssertion(ObjectIntersectionOf(:TacticalCondition ObjectSomeValuesFrom(:hasAllyArmor owl:Thing) ObjectSomeValuesFrom(:hasAllyAttackRange owl:Thing) ObjectSomeValuesFrom(:hasAllyDPS owl:Thing) ObjectSomeValuesFrom(:hasEnemyArmor owl:Thing) ObjectSomeValuesFrom(:hasEnemyAttackRange owl:Thing) ObjectSomeValuesFrom(:hasEnemyDPS owl:Thing) ObjectAllValuesFrom(:hasAllyArmor :MAllyArmor) ObjectAllValuesFrom(:hasAllyAttackRange :VHAllyAttackRange) ObjectAllValuesFrom(:hasAllyDPS :HAllyDPS) ObjectAllValuesFrom(:hasEnemyArmor :LEnemyArmor) ObjectAllValuesFrom(:hasEnemyAttackRange :VLEnemyAttackRange) ObjectAllValuesFrom(:hasEnemyDPS :LEnemyDPS)) :TacticalCondition)
+
+# Individual: :UnitsNumerosity (:UnitsNumerosity)
+
+ClassAssertion(ObjectIntersectionOf(:AllyPlayer ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> owl:Thing) ObjectSomeValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> owl:Thing) ObjectSomeValuesFrom(:hasEnemyUnitsAttacking owl:Thing) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasAllyUnitsAttacked> :AllAllyUnitsAttacked) ObjectAllValuesFrom(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#hasUnitsNumerosity> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage>) ObjectAllValuesFrom(:hasEnemyUnitsAttacking :AllEnemyUnitsAttacking)) :UnitsNumerosity)
+
+
+DisjointClasses(<http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsAdvantage> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsDisadvantage> <http://www.semanticweb.org/cfasciano/ontologies/2021/0/untitled-ontology-108#UnitsParity>)
+DisjointClasses(:HAllyArmor :LAllyArmor :MAllyArmor)
+DisjointClasses(:HAllyAttackRange :LAllyAttackRange :MAllyAttackRange)
+DisjointClasses(:HAllyDPS :LAllyDPS :MAllyDPS)
+DisjointClasses(:HAllyHitPoints :LAllyHitPoints :MAllyHitPoints)
+DisjointClasses(:HAllyShields :LAllyShields :MAllyShields)
+DisjointClasses(:HEnemyArmor :LEnemyArmor :MEnemyArmor)
+DisjointClasses(:HEnemyAttackRange :LEnemyAttackRange :MEnemyAttackRange)
+DisjointClasses(:HEnemyDPS :LEnemyDPS :MEnemyDPS)
+DisjointClasses(:HEnemyHitPoints :LEnemyHitPoints :MEnemyHitPoints)
+DisjointClasses(:HEnemyShields :LEnemyShields :MEnemyShields)
+DisjointClasses(:HealthiestUnitFocusFireAttack :LeastHealthyUnitFocusFireAttack :NearestUnitAttackStrategy)
+DisjointClasses(:HighAllyUnitsAttacked :LowAllyUnitsAttacked :MediumAllyUnitsAttacked)
+DisjointClasses(:HighEnemyUnitsAttacking :LowEnemyUnitsAttacking :MediumEnemyUnitsAttacking)
+)

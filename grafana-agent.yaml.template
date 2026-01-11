@@ -1,0 +1,15 @@
+metrics:
+  global:
+    scrape_interval: 15s
+
+  configs:
+    - name: default
+      scrape_configs:
+        - job_name: 'semantic-annotator'
+          static_configs:
+            - targets: ['impostor-serverreplay:5000']
+      remote_write:
+        - url: <remote_write_url>
+          basic_auth:
+             username: <userid>
+             password: <insert password>

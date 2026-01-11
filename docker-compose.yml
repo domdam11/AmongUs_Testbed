@@ -1,0 +1,70 @@
+services:
+
+  argumentation-api:
+    image: argumentation-app
+    container_name: argumentation
+    command: ["./Argumentation", "among_us_v1_2.owl", "false"]
+    volumes:
+      - ./argumentation-api/ontologies:/ontologies
+    ports:
+      - "18080:18080"
+    networks:
+      - impostor-net
+    restart: "no"
+
+  impostor-serverreplay:
+    image: impostor-serverreplay
+    entrypoint: ["sh", "-c", "sleep 15 && exec ./Impostor.Tools.ServerReplay"]
+    container_name: impostor-serverreplay
+    depends_on:
+      - impostor-blockchain-api
+      - argumentation-api
+    networks:
+      - impostor-net
+    volumes:
+      - ./sessions:/app/sessions
+      - ./appsettings.json:/app/appsettings.json
+    restart: "no"
+
+  impostor-blockchain-api:
+    image: impostor-blockchain-api
+    container_name: restAPI
+    environment:
+      - ORG=1
+    ports:
+      - "8080:8080"
+    networks:
+      - fabric_test
+      - impostor-net
+    volumes:
+      - ./organizations:/organizations
+
+#  grafana-agent:
+#    image: grafana/agent:latest
+#    container_name: grafana-agent
+#    volumes:
+#      - ./grafana-agent.yaml:/etc/agent/agent.yaml
+#      - ./grafana-agent:/var/lib/grafana-agent
+#    command: -config.file=/etc/agent/agent.yaml
+#    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: ["redis-server","--appendonly","yes","--save","60","1"] # AOF + snapshot
+    volumes:
+      - ./redis_data:/data                          # <— persistenza
+    ports:
+      - "6379:6379"
+    networks:
+      - impostor-net
+    restart: unless-stopped
+
+networks:
+  fabric_test:
+    name: fabric_test
+    external: true
+
+  impostor-net:
+    name: impostor-net
+    driver: bridge

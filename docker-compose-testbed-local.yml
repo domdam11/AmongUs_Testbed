@@ -1,0 +1,130 @@
+services:
+  argumentation-api:
+    image: argumentation-app
+    container_name: argumentation
+    command: ["./Argumentation", "among_us_v1_2.owl", "true"]
+    volumes:
+      - ./argumentation-api/ontologies:/ontologies
+    networks:
+      - impostor-net
+    restart: "no"
+
+#  impostor-blockchain-api:
+#    image: impostor-blockchain-api
+#    container_name: restAPI
+#    environment:
+#      - ORG=1
+#    ports:
+#      - "8080:8080"
+#    networks:
+#      - fabric_test
+#      - impostor-net
+#    volumes:
+#      - ./organizations:/organizations
+
+#  grafana-agent:
+#    image: grafana/agent:latest
+#    container_name: grafana-agent
+#    volumes:
+#      - ./grafana-agent.yaml:/etc/agent/agent.yaml
+#      - ./grafana-agent:/var/lib/grafana-agent
+#    command: -config.file=/etc/agent/agent.yaml
+#    restart: unless-stopped
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    restart: unless-stopped
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - ./nginx/certbot:/var/www/certbot
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - evaluation-app
+      - strategic-webapi
+      - impostor-server
+    networks:
+      - impostor-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: ["redis-server","--appendonly","yes","--save","60","1"]
+    volumes:
+      - ./redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - impostor-net
+    restart: unless-stopped
+
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: redisinsight
+    depends_on:
+      - redis
+    ports:
+      - "5540:5540"
+    volumes:
+      - redisinsight_data:/data
+    networks:
+      - impostor-net
+    restart: unless-stopped
+
+  strategic-webapi:
+    image: strategic-webapi:latest
+    container_name: strategic-webapi
+    ports:
+      - "18081:8080"
+    volumes:
+      - ./strategic-webapi/appsettings.json:/app/appsettings.json:ro
+    depends_on:
+      - redis
+    networks:
+      - impostor-net
+    restart: unless-stopped
+
+  evaluation-app:
+    image: evaluation-app:latest
+    container_name: evaluation-app
+  #  ports:
+    #  - "3000:80"  # rimane com’era
+    depends_on:
+      - strategic-webapi
+    networks:
+      - impostor-net
+#    volumes:
+#      - ./react-app/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  impostor-server:
+    image: impostor-server
+    container_name: impostor-server
+    depends_on:
+ #     - impostor-blockchain-api
+      - argumentation-api
+    networks:
+      - impostor-net
+    volumes:
+      - ./config.json:/app/config.json
+      - ./appsettings.json:/app/Impostor.Server/appsettings.json
+      - ./sessions:/app/sessions
+    restart: unless-stopped
+    ports:
+    - "22023:22023/tcp"
+    - "22023:22023/udp"
+    entrypoint: ["dotnet", "/app/Impostor.Server/Impostor.Server.dll"]
+
+networks:
+#  fabric_test:
+#    name: fabric_test
+#    external: true
+
+  impostor-net:
+    name: impostor-net
+    driver: bridge
+
+volumes:
+  redisinsight_data:
+

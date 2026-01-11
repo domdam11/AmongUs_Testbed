@@ -1,0 +1,117 @@
+services:
+
+  argumentation-api:
+    image: argumentation-app
+    container_name: argumentation
+    command: ["./Argumentation", "among_us_v1_2.owl", "true"]
+    volumes:
+      - ./argumentation-api/ontologies:/ontologies
+    ports:
+      - "18080:18080"
+    networks:
+      - impostor-net
+    restart: "no"
+
+  impostor-blockchain-api:
+    image: impostor-blockchain-api
+    container_name: restAPI
+    environment:
+      - ORG=1
+    ports:
+      - "8080:8080"
+    networks:
+      - fabric_test
+      - impostor-net
+    volumes:
+      - ./organizations:/organizations
+
+  grafana-agent:
+    image: grafana/agent:latest
+    container_name: grafana-agent
+    volumes:
+      - ./grafana-agent.yaml:/etc/agent/agent.yaml
+      - ./grafana-agent:/var/lib/grafana-agent
+    command: -config.file=/etc/agent/agent.yaml
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: ["redis-server","--appendonly","yes","--save","60","1"] # AOF + snapshot
+    volumes:
+      - ./redis_data:/data                          # <— persistenza
+    ports:
+      - "6379:6379"
+    networks:
+      - impostor-net
+    restart: unless-stopped
+
+  # GUI ufficiale Redis (consigliata)
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: redisinsight
+    depends_on:
+      - redis
+    ports:
+      - "5540:5540"                               # apri http://localhost:5540
+    volumes:
+      - redisinsight_data:/data                   # persistenza delle connessioni/impostazioni
+    networks:
+      - impostor-net
+    restart: unless-stopped
+
+  strategic-webapi:
+    image: strategic-webapi:latest
+    container_name: strategic-webapi
+    ports:
+      - "18081:8080"
+    volumes:
+      - ./strategic-webapi/appsettings.json:/app/appsettings.json:ro
+    depends_on:
+      - redis
+    networks:
+      - impostor-net
+    restart: unless-stopped
+
+#  react-app:
+#    image: react-app:latest
+#    container_name: react-app
+#    ports:
+#      - "3000:80"       # http://localhost:3000
+#    depends_on:
+#      - strategic-webapi
+#    networks:
+#      - impostor-net
+#    volumes:
+#      - ./react-app/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+#  impostor-server:
+#    image: impostor-server
+#    container_name: impostor-server
+#    depends_on:
+#      - impostor-blockchain-api
+#      - argumentation-api
+#    networks:
+#      - impostor-net
+#    volumes:
+#      - ./config.json:/app/config.json # Mount config.json
+#      - ./appsettings.json:/app/appsettings.json
+      #- ./plugins:/app/plugins            # monti eventuali plugin (tra cui SemanticAnnotator)
+#      - ./sessions:/app/sessions          # opzionale se vuoi riusare la stessa dir di replay
+#    ports:
+#      - "127.0.0.1:22023:22023/tcp"
+#      - "22023:22023/udp"
+#    restart: unless-stopped
+#    entrypoint: ["dotnet", "/app/Impostor.Server/Impostor.Server.dll"]
+
+networks:
+  fabric_test:
+    name: fabric_test
+    external: true
+
+  impostor-net:
+    name: impostor-net
+    driver: bridge
+
+volumes:
+  redisinsight_data:
